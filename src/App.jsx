@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Navbar from './components/Navbar';
 import TaskForm from './components/TaskForm';
 import TaskList from './components/TaskList';
+import './App.css';
 
 function App() {
   const [task, setTask] = useState('');
@@ -46,56 +47,77 @@ function App() {
   );
 
   return (
-    <div>
-      <h1>Task Management App</h1>
+    <div className="app">
 
-      <Navbar
-        page={page}
-        setPage={setPage}
-      />
+      <header className="header">
+        <h1>Task Management App</h1>
+      </header>
 
-      <hr />
+      <main className="main-content">
 
-      {page === 'home' && (
-        <div>
-          <TaskForm
-            task={task}
-            setTask={setTask}
-            priority={priority}
-            setPriority={setPriority}
-            addTask={addTask}
-          />
+        <Navbar
+          page={page}
+          setPage={setPage}
+        />
 
-          <h2>Pending Tasks</h2>
+        {page === 'home' && (
+          <div>
+            <h2 className="page-title">
+              Home
+            </h2>
 
-          <TaskList
-            tasks={pendingTasks}
-            completeTask={completeTask}
-          />
-        </div>
-      )}
+            <div className="section">
+              <TaskForm
+                task={task}
+                setTask={setTask}
+                priority={priority}
+                setPriority={setPriority}
+                addTask={addTask}
+              />
+            </div>
 
-      {page === 'history' && (
-        <div>
-          <h2>Task History</h2>
+            <div className="section">
+              <h2>Pending Tasks</h2>
 
-          <TaskList
-            tasks={tasks}
-            completeTask={completeTask}
-          />
-        </div>
-      )}
+              <TaskList
+                tasks={pendingTasks}
+                completeTask={completeTask}
+              />
+            </div>
+          </div>
+        )}
 
-      {page === 'completed' && (
-        <div>
-          <h2>Completed Tasks</h2>
+        {page === 'history' && (
+          <div>
+            <h2 className="page-title">
+              Task History
+            </h2>
 
-          <TaskList
-            tasks={completedTasks}
-            completeTask={completeTask}
-          />
-        </div>
-      )}
+            <div className="section">
+              <TaskList
+                tasks={tasks}
+                completeTask={completeTask}
+              />
+            </div>
+          </div>
+        )}
+
+        {page === 'completed' && (
+          <div>
+            <h2 className="page-title">
+              Completed Tasks
+            </h2>
+
+            <div className="section">
+              <TaskList
+                tasks={completedTasks}
+                completeTask={completeTask}
+              />
+            </div>
+          </div>
+        )}
+
+      </main>
     </div>
   );
 }

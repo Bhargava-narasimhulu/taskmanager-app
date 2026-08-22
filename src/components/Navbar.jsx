@@ -1,13 +1,30 @@
+import './Navbar.css';
+
 function Navbar({ page, setPage }) {
   return (
-    <nav>
-      <button onClick={() => setPage('home')}>
+    <nav className="navbar">
+      <button
+        className={page === 'home' ? 'nav-button active' : 'nav-button'}
+        onClick={() => setPage('home')}
+      >
         Home
       </button>
-      <button onClick={() => setPage('history')}>
+
+      <button
+        className={page === 'history' ? 'nav-button active' : 'nav-button'}
+        onClick={() => setPage('history')}
+      >
         History
       </button>
-      <button onClick={() => setPage('completed')}>
+
+      <button
+        className={
+          page === 'completed'
+            ? 'nav-button active'
+            : 'nav-button'
+        }
+        onClick={() => setPage('completed')}
+      >
         Completed
       </button>
     </nav>

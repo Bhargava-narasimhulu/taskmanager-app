@@ -1,22 +1,48 @@
+import './TaskList.css';
+
 function TaskList({ tasks, completeTask }) {
   return (
-    <div>
+    <div className="task-list">
       {tasks.length === 0 ? (
-        <p>No tasks.</p>
+        <p className="empty-message">
+          No tasks available.
+        </p>
       ) : (
-        <ul>
-          {tasks.map((item) => (
-            <li key={item.id}>
-              {item.title} - {item.priority} - {item.status}
+        tasks.map((item) => (
+          <div
+            className={
+              item.status === 'COMPLETED'
+                ? 'task-card completed'
+                : 'task-card'
+            }
+            key={item.id}
+          >
+            <div className="task-info">
+              <h3>{item.title}</h3>
 
-              {item.status === 'PENDING' && (
-                <button onClick={() => completeTask(item.id)}>
-                  Complete
-                </button>
-              )}
-            </li>
-          ))}
-        </ul>
+              <div className="task-meta">
+                <span
+                  className={`priority-badge ${item.priority.toLowerCase()}`}
+                >
+                  {item.priority}
+                </span>
+
+                <span className="status">
+                  {item.status}
+                </span>
+              </div>
+            </div>
+
+            {item.status === 'PENDING' && (
+              <button
+                className="complete-button"
+                onClick={() => completeTask(item.id)}
+              >
+                Complete
+              </button>
+            )}
+          </div>
+        ))
       )}
     </div>
   );

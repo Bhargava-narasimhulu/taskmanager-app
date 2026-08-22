@@ -1,3 +1,5 @@
+import './TaskForm.css';
+
 function TaskForm({
   task,
   setTask,
@@ -6,26 +8,43 @@ function TaskForm({
   addTask
 }) {
   return (
-    <div>
+    <div className="task-form">
       <h2>Create Task</h2>
 
-      <input
-        type="text"
-        placeholder="Enter your task"
-        value={task}
-        onChange={(e) => setTask(e.target.value)}
-      />
+      <div className="form-group">
+        <label htmlFor="task">
+          Task
+        </label>
 
-      <select
-        value={priority}
-        onChange={(e) => setPriority(e.target.value)}
+        <input
+          id="task"
+          type="text"
+          placeholder="What do you want to accomplish?"
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="priority">
+          Priority
+        </label>
+
+        <select
+          id="priority"
+          value={priority}
+          onChange={(e) => setPriority(e.target.value)}
+        >
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+        </select>
+      </div>
+
+      <button
+        className="add-task-button"
+        onClick={addTask}
       >
-        <option value="LOW">Low</option>
-        <option value="MEDIUM">Medium</option>
-        <option value="HIGH">High</option>
-      </select>
-
-      <button onClick={addTask}>
         Add Task
       </button>
     </div>

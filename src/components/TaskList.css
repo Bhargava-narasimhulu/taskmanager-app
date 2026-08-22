@@ -1,0 +1,75 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.task-info h3 {
+  margin: 0 0 10px;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.priority-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.priority-badge.low {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.priority-badge.medium {
+  background-color: #fff8e1;
+  color: #f57f17;
+}
+
+.priority-badge.high {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.status {
+  font-size: 13px;
+  color: #666;
+}
+
+.complete-button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background-color: #222;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.complete-button:hover {
+  background-color: #444;
+}
+
+.task-card.completed {
+  opacity: 0.55;
+}
+
+.empty-message {
+  color: #777;
+  text-align: center;
+  padding: 20px;
+}
