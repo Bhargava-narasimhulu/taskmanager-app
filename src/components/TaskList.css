@@ -51,6 +51,12 @@
   color: #666;
 }
 
+.task-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 .complete-button {
   border: none;
   padding: 10px 16px;
@@ -62,6 +68,19 @@
 
 .complete-button:hover {
   background-color: #444;
+}
+
+.delete-button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background-color: #d32f2f;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #b71c1c;
 }
 
 .task-card.completed {

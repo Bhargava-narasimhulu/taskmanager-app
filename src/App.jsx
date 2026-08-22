@@ -38,6 +38,12 @@ function App() {
     );
   };
 
+  const deleteTask = (id) => {
+    setTasks(
+      tasks.filter((item) => item.id !== id)
+    );
+  };
+
   const pendingTasks = tasks.filter(
     (item) => item.status === 'PENDING'
   );
@@ -82,6 +88,7 @@ function App() {
               <TaskList
                 tasks={pendingTasks}
                 completeTask={completeTask}
+                deleteTask={deleteTask}
               />
             </div>
           </div>
@@ -97,6 +104,7 @@ function App() {
               <TaskList
                 tasks={tasks}
                 completeTask={completeTask}
+                deleteTask={deleteTask}
               />
             </div>
           </div>
@@ -112,6 +120,7 @@ function App() {
               <TaskList
                 tasks={completedTasks}
                 completeTask={completeTask}
+                deleteTask={deleteTask}
               />
             </div>
           </div>

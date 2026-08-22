@@ -1,8 +1,13 @@
 import './TaskList.css';
 
-function TaskList({ tasks, completeTask }) {
+function TaskList({
+  tasks,
+  completeTask,
+  deleteTask
+}) {
   return (
     <div className="task-list">
+
       {tasks.length === 0 ? (
         <p className="empty-message">
           No tasks available.
@@ -17,10 +22,12 @@ function TaskList({ tasks, completeTask }) {
             }
             key={item.id}
           >
+
             <div className="task-info">
               <h3>{item.title}</h3>
 
               <div className="task-meta">
+
                 <span
                   className={`priority-badge ${item.priority.toLowerCase()}`}
                 >
@@ -30,20 +37,34 @@ function TaskList({ tasks, completeTask }) {
                 <span className="status">
                   {item.status}
                 </span>
+
               </div>
             </div>
 
-            {item.status === 'PENDING' && (
+            <div className="task-actions">
+
+              {item.status === 'PENDING' && (
+                <button
+                  className="complete-button"
+                  onClick={() => completeTask(item.id)}
+                >
+                  Complete
+                </button>
+              )}
+
               <button
-                className="complete-button"
-                onClick={() => completeTask(item.id)}
+                className="delete-button"
+                onClick={() => deleteTask(item.id)}
               >
-                Complete
+                Delete
               </button>
-            )}
+
+            </div>
+
           </div>
         ))
       )}
+
     </div>
   );
 }
