@@ -9,6 +9,7 @@ function App() {
   const [priority, setPriority] = useState('MEDIUM');
   const [tasks, setTasks] = useState([]);
   const [page, setPage] = useState('home');
+  const [editingTask, setEditingTask] = useState(null);
 
   const addTask = () => {
     if (task.trim() === '') {
@@ -42,6 +43,26 @@ function App() {
     setTasks(
       tasks.filter((item) => item.id !== id)
     );
+  };
+
+  const updateTask = (id, title, priority) => {
+    if (title.trim() === '') {
+      return;
+    }
+
+    setTasks(
+      tasks.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              title: title,
+              priority: priority
+            }
+          : item
+      )
+    );
+
+    setEditingTask(null);
   };
 
   const pendingTasks = tasks.filter(
@@ -89,6 +110,9 @@ function App() {
                 tasks={pendingTasks}
                 completeTask={completeTask}
                 deleteTask={deleteTask}
+                editingTask={editingTask}
+                setEditingTask={setEditingTask}
+                updateTask={updateTask}
               />
             </div>
           </div>
@@ -105,6 +129,9 @@ function App() {
                 tasks={tasks}
                 completeTask={completeTask}
                 deleteTask={deleteTask}
+                editingTask={editingTask}
+                setEditingTask={setEditingTask}
+                updateTask={updateTask}
               />
             </div>
           </div>
@@ -121,6 +148,9 @@ function App() {
                 tasks={completedTasks}
                 completeTask={completeTask}
                 deleteTask={deleteTask}
+                editingTask={editingTask}
+                setEditingTask={setEditingTask}
+                updateTask={updateTask}
               />
             </div>
           </div>

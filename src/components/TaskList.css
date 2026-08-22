@@ -70,6 +70,19 @@
   background-color: #444;
 }
 
+.edit-button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background-color: #1976d2;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.edit-button:hover {
+  background-color: #1565c0;
+}
+
 .delete-button {
   border: none;
   padding: 10px 16px;
@@ -81,6 +94,51 @@
 
 .delete-button:hover {
   background-color: #b71c1c;
+}
+
+.save-button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background-color: #2e7d32;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.save-button:hover {
+  background-color: #1b5e20;
+}
+
+.cancel-button {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background-color: #757575;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.cancel-button:hover {
+  background-color: #616161;
+}
+
+.edit-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.edit-form input,
+.edit-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+.edit-form input {
+  flex: 1;
 }
 
 .task-card.completed {
