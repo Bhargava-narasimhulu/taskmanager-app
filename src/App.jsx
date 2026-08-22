@@ -1,9 +1,13 @@
 import { useState } from 'react';
+import Navbar from './components/Navbar';
+import TaskForm from './components/TaskForm';
+import TaskList from './components/TaskList';
 
 function App() {
   const [task, setTask] = useState('');
   const [priority, setPriority] = useState('MEDIUM');
   const [tasks, setTasks] = useState([]);
+  const [page, setPage] = useState('home');
 
   const addTask = () => {
     if (task.trim() === '') {
@@ -45,62 +49,52 @@ function App() {
     <div>
       <h1>Task Management App</h1>
 
-      <h2>Create Task</h2>
-
-      <input
-        type="text"
-        placeholder="Enter your task"
-        value={task}
-        onChange={(e) => setTask(e.target.value)}
+      <Navbar
+        page={page}
+        setPage={setPage}
       />
 
-      <select
-        value={priority}
-        onChange={(e) => setPriority(e.target.value)}
-      >
-        <option value="LOW">Low</option>
-        <option value="MEDIUM">Medium</option>
-        <option value="HIGH">High</option>
-      </select>
-
-      <button onClick={addTask}>
-        Add Task
-      </button>
-
       <hr />
 
-      <h2>Pending Tasks</h2>
+      {page === 'home' && (
+        <div>
+          <TaskForm
+            task={task}
+            setTask={setTask}
+            priority={priority}
+            setPriority={setPriority}
+            addTask={addTask}
+          />
 
-      {pendingTasks.length === 0 ? (
-        <p>No pending tasks.</p>
-      ) : (
-        <ul>
-          {pendingTasks.map((item) => (
-            <li key={item.id}>
-              {item.title} - {item.priority} - {item.status}
+          <h2>Pending Tasks</h2>
 
-              <button onClick={() => completeTask(item.id)}>
-                Complete
-              </button>
-            </li>
-          ))}
-        </ul>
+          <TaskList
+            tasks={pendingTasks}
+            completeTask={completeTask}
+          />
+        </div>
       )}
 
-      <hr />
+      {page === 'history' && (
+        <div>
+          <h2>Task History</h2>
 
-      <h2>Completed Tasks</h2>
+          <TaskList
+            tasks={tasks}
+            completeTask={completeTask}
+          />
+        </div>
+      )}
 
-      {completedTasks.length === 0 ? (
-        <p>No completed tasks.</p>
-      ) : (
-        <ul>
-          {completedTasks.map((item) => (
-            <li key={item.id}>
-              {item.title} - {item.priority} - {item.status}
-            </li>
-          ))}
-        </ul>
+      {page === 'completed' && (
+        <div>
+          <h2>Completed Tasks</h2>
+
+          <TaskList
+            tasks={completedTasks}
+            completeTask={completeTask}
+          />
+        </div>
       )}
     </div>
   );
